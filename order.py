@@ -37,10 +37,23 @@ for order in orders:
         print(f"{order['id']}번 주문: {sales:}원 - 10% 할인되셨습니다.")
     else:
         print(f"{order['id']}번 주문: {sales:}원")
-        
+
 print("=== 3. 상품별 주문 수량 ===")
 counts = {}  # 예: {"키보드": 4, ...}
 # TODO 3. 상품별로 주문된 수량을 모두 더해 counts에 저장하고 출력하세요.
+key_p = 0; mou_p = 0; mor_p = 0; ear_p = 0
+for order in orders:
+    for p,q in order["items"].items():
+        if p == "키보드":
+            key_p += q
+        elif p == "마우스":
+            mou_p += q
+        elif p == "모니터":
+            mor_p += q
+        elif p == "이어폰":
+            ear_p += q
+counts["키보드"] = key_p ; counts["마우스"] = mou_p ;counts["모니터"] = mor_p ;counts["이어폰"] = mor_p
+print(counts)
 
 
 print("=== 4. 고객별 총 주문액 ===")
