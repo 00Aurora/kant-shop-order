@@ -114,6 +114,7 @@ for order in orders:
             products["키보드"]["stock"] -= q
             if products["키보드"]["stock"] <= 0 or products["마우스"]["stock"] <= 0 or products["모니터"]["stock"] <= 0 or products["이어폰"]["stock"] <= 0:
                     print("취소")
+                    break
                     
             else:
                 print("성공")
@@ -146,18 +147,12 @@ for order in orders:
                 print("성공")            
                 print(f"oder_id {order["id"]}: 이어폰{products["이어폰"]["stock"]}개 남음")
     if products["키보드"]["stock"] <= 0 or products["마우스"]["stock"] <= 0 or products["모니터"]["stock"] <= 0 or products["이어폰"]["stock"] <= 0:
+        x = p ; y = q        
         break
-
-#products[이름]의 stock
-
-
-'''
-- 모든 상품의 재고가 충분하면 재고를 줄이고 `성공`을 출력합니다.
-- 하나라도 부족하면 **주문 전체를 취소**합니다. 재고는 줄어들면 안 됩니다.
-- 힌트: 재고를 확인하는 for문과 재고를 줄이는 for문을 따로 만듭니다.'''
+products[p]["stock"] += q
 
 print("=== 7. 남은 재고 ===")
 
-
-
 # TODO 7. 주문 처리가 끝난 뒤 상품별로 남은 재고를 출력하세요.
+for i in products:
+    print(i, products[i]['stock'])
