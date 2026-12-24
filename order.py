@@ -20,11 +20,11 @@ orders = [
 print("=== 1. 주문별 금액 ===")
 # TODO 1. 주문마다 금액(가격 x 수량의 합)을 구해 출력하세요.
 for order in orders:
-    sales = 0
+    sales = []
 
     for p, q in order["items"].items():
         price = products[p]["price"]
-        sales += price * q
+        sales = price * q
         # TODO: 상품별 금액을 total에 누적
     print(f"{order['id']}번 주문: {sales:}원")
 
