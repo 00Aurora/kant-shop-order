@@ -97,8 +97,9 @@ for i in ranked:
         if i == p:
             ranked.append(n)
 ranked = ranked[len(totals):]
-print(ranked)
 
+for i in range(len(ranked)):
+    print(f"{i+1}위 {ranked[i]}: {totals[ranked[i]]}원")
 
 print("=== 6. 주문 처리 ===")
 # TODO 6. 1번 주문부터 재고를 확인하며 처리하세요.
