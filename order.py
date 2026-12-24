@@ -155,4 +155,4 @@ print("=== 7. 남은 재고 ===")
 
 # TODO 7. 주문 처리가 끝난 뒤 상품별로 남은 재고를 출력하세요.
 for i in products:
-    print(i, products[i]['stock'])
+    print(f"{i}: {products[i]['stock']}개")
