@@ -59,7 +59,26 @@ print(counts)
 print("=== 4. 고객별 총 주문액 ===")
 totals = {}  # 예: {"철수": 160000, ...}
 # TODO 4. 고객별로 주문 금액(할인 전)을 모두 더해 totals에 저장하고 출력하세요.
+a = 0 ; b = 0 ; c = 0 ; d = 0
+for order in orders:
+    if order["name"] == "철수":
+        for p,q in order["items"].items():
+            a += products[p]["price"] * q
+        totals[order["name"]] = a
+    elif order["name"] == "영희":
+        for p,q in order["items"].items():
+            b += products[p]["price"] * q
+        totals[order["name"]] = b
+    elif order["name"] == "민수":
+        for p,q in order["items"].items():
+            c += products[p]["price"] * q
+        totals[order["name"]] = c
+    elif order["name"] == "지수":
+        for p,q in order["items"].items():
+            d += products[p]["price"] * q
+        totals[order["name"]] = d
 
+print(totals)
 
 print("=== 5. 주문액 순위 ===")
 ranked = []  # 이미 순위를 출력한 고객 이름
