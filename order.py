@@ -106,6 +106,58 @@ print("=== 6. 주문 처리 ===")
 #         모든 상품의 재고가 충분하면 재고를 줄이고 "성공"을,
 #         하나라도 부족하면 재고를 그대로 두고 "취소"를 출력하세요.
 
+counts = {}  # 예: {"키보드": 4, ...}
+
+for order in orders:
+    for p,q in order["items"].items():
+        if p == "키보드":
+            products["키보드"]["stock"] -= q
+            if products["키보드"]["stock"] <= 0 or products["마우스"]["stock"] <= 0 or products["모니터"]["stock"] <= 0 or products["이어폰"]["stock"] <= 0:
+                    print("취소")
+                    
+            else:
+                print("성공")
+                print(f"oder_id {order["id"]}: 키보드{products["키보드"]["stock"]}개 남음")
+
+        elif p == "마우스":
+            products["마우스"]["stock"] -= q
+            if products["키보드"]["stock"] <= 0 or products["마우스"]["stock"] <= 0 or products["모니터"]["stock"] <= 0 or products["이어폰"]["stock"] <= 0:
+                    print("취소")
+                    break
+            else:
+                print("성공")            
+                print(f"oder_id {order["id"]}: 마우스{products["마우스"]["stock"]}개 남음")
+
+        elif p == "모니터":
+            products["모니터"]["stock"] -= q
+            if products["키보드"]["stock"] <= 0 or products["마우스"]["stock"] <= 0 or products["모니터"]["stock"] <= 0 or products["이어폰"]["stock"] <= 0:
+                    print("취소")
+                    break
+            else:
+                print("성공")            
+                print(f"oder_id {order["id"]}: 모니터{products["모니터"]["stock"]}개 남음")
+
+        elif p == "이어폰":
+            products["이어폰"]["stock"] -= q
+            if products["키보드"]["stock"] <= 0 or products["마우스"]["stock"] <= 0 or products["모니터"]["stock"] <= 0 or products["이어폰"]["stock"] <= 0:
+                    print("취소")
+                    break
+            else:
+                print("성공")            
+                print(f"oder_id {order["id"]}: 이어폰{products["이어폰"]["stock"]}개 남음")
+    if products["키보드"]["stock"] <= 0 or products["마우스"]["stock"] <= 0 or products["모니터"]["stock"] <= 0 or products["이어폰"]["stock"] <= 0:
+        break
+
+#products[이름]의 stock
+
+
+'''
+- 모든 상품의 재고가 충분하면 재고를 줄이고 `성공`을 출력합니다.
+- 하나라도 부족하면 **주문 전체를 취소**합니다. 재고는 줄어들면 안 됩니다.
+- 힌트: 재고를 확인하는 for문과 재고를 줄이는 for문을 따로 만듭니다.'''
 
 print("=== 7. 남은 재고 ===")
+
+
+
 # TODO 7. 주문 처리가 끝난 뒤 상품별로 남은 재고를 출력하세요.
